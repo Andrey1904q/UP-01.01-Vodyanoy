@@ -1,0 +1,58 @@
+﻿<Page x:Class="DemoEkz.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Заказы" Background="White" FontFamily="Times New Roman" FontSize="16">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Background="#7FFF00">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/images/Icon.png" Width="55" Margin="5"/>
+                <TextBlock Text="ООО Обувь — Заказы" FontSize="22" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+                <TextBlock x:Name="UserNameText" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <Button Content="Назад" Width="90" Height="30" Background="#00FA9A" Click="BackButton_Click"/>
+            </StackPanel>
+        </Grid>
+        <ListView x:Name="OrdersList" Grid.Row="1" Margin="10" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Background="White" Padding="6" Margin="3" MouseLeftButtonUp="OrderCard_Click">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="150"/>
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="Black" BorderThickness="1" Padding="8" Margin="0,0,6,0">
+                                <StackPanel>
+                                    <TextBlock FontWeight="Bold"><Run Text="Артикул заказа: "/><Run Text="{Binding OrderID, Mode=OneWay}"/></TextBlock>
+                                    <TextBlock TextWrapping="Wrap"><Run Text="Статус заказа: "/><Run Text="{Binding OrderStatuses.StatusName, Mode=OneWay}"/></TextBlock>
+                                    <TextBlock TextWrapping="Wrap"><Run Text="Адрес пункта выдачи: "/><Run Text="{Binding PickupPoints.Address, Mode=OneWay}"/></TextBlock>
+                                    <TextBlock><Run Text="Дата заказа: "/><Run Text="{Binding OrderDate, Mode=OneWay, StringFormat=dd.MM.yyyy, TargetNullValue=Не указана}"/></TextBlock>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Padding="8">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Дата доставки" TextAlignment="Center"/>
+                                    <TextBlock Text="{Binding DeliveryDate, StringFormat=dd.MM.yyyy}" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <StackPanel x:Name="AdminPanel" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10" Visibility="Collapsed">
+            <Button Content="Добавить заказ" Width="150" Height="35" Background="#00FA9A" Click="AddButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

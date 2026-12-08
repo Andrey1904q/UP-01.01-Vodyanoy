@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a3957df6e5ab49bc8fcd8db213fee61e" Name="Diagram1">
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Categories" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.OrderItems" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Orders" Width="1.5" PointX="3" PointY="14.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.PickupPoints" Width="1.5" PointX="0.75" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Roles" Width="1.5" PointX="1.5" PointY="21" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Units" Width="1.5" PointX="0.75" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Alsh_AndreyModel.Users" Width="1.5" PointX="0.75" PointY="17.625" IsExpanded="true" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Orders_PickupPoints" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Products_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="Alsh_AndreyModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

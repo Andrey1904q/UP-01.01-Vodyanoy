@@ -1,0 +1,71 @@
+﻿<Window x:Class="DemoEkz.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар" Width="690" Height="650" MinWidth="570" MinHeight="430"
+        WindowStartupLocation="CenterOwner" FontFamily="Times New Roman" FontSize="16" Background="White">
+    <Grid Margin="10">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock x:Name="TitleText" Background="#7FFF00" FontSize="24" Padding="10" TextAlignment="Center"/>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="5">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <StackPanel Margin="5,15,10,5">
+                    <Image x:Name="PreviewImage" Width="175" Height="120" Stretch="Uniform"/>
+                    <Button Content="Выбрать фото" Background="#00FA9A" Margin="0,10" Height="32" Click="ChoosePhoto_Click"/>
+                    
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <StackPanel x:Name="IdPanel">
+                        <TextBlock Text="ID"/>
+                        <TextBox x:Name="IdBox" IsReadOnly="True" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Артикул"/>
+                        <TextBox x:Name="ArticleBox" MaxLength="20" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Наименование"/>
+                        <TextBox x:Name="NameBox" MaxLength="100" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Категория"/>
+                        <ComboBox x:Name="CategoryBox" DisplayMemberPath="CategoryName" SelectedValuePath="CategoryID" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Описание"/>
+                        <TextBox x:Name="DescriptionBox" MaxLength="1000" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="65" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Производитель"/>
+                        <ComboBox x:Name="ManufacturerBox" DisplayMemberPath="ManufacturerName" SelectedValuePath="ManufacturerID" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Поставщик"/>
+                        <ComboBox x:Name="SupplierBox" DisplayMemberPath="SupplierName" SelectedValuePath="SupplierID" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Цена"/>
+                        <TextBox x:Name="PriceBox" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Единица измерения"/>
+                        <ComboBox x:Name="UnitBox" DisplayMemberPath="UnitName" SelectedValuePath="UnitID" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Количество на складе"/>
+                        <TextBox x:Name="StockBox" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Скидка (%)"/>
+                        <TextBox x:Name="DiscountBox" MinHeight="27" Margin="0,2,0,6"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+            <Button Content="Сохранить" Width="120" Height="35" Margin="5" Background="#00FA9A" Click="SaveButton_Click"/>
+            <Button x:Name="DeleteButton" Content="Удалить товар" Width="140" Height="35" Margin="5" Background="#00FA9A" Visibility="Collapsed" Click="DeleteButton_Click"/>
+            <Button Content="Назад" Width="120" Height="35" Margin="5" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
