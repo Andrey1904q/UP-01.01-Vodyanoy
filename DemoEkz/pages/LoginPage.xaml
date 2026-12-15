@@ -18,6 +18,7 @@
                 <Image Source="/images/Icon.png"
                        Width="70"/>
 
+                
                 <TextBlock Text="Обувь"
                            FontSize="28"
                            FontWeight="Bold"
