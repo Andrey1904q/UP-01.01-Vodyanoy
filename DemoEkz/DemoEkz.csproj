@@ -271,6 +271,9 @@
     <InitialPhoto Include="images\9.jpg" />
     <InitialPhoto Include="images\10.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="docs\" />
+  </ItemGroup>
   <!-- Копируем исходные фото только при первой сборке в эту папку. -->
   <Target Name="CopyInitialPhotos" AfterTargets="Build" Condition="!Exists('$(TargetDir)images\.initialized')">
     <MakeDir Directories="$(TargetDir)images" />
